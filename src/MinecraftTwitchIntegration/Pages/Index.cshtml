@@ -1,0 +1,34 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@if (Model.IsOpen)
+{
+    <p>In Vault</p>
+}
+else
+{
+    <p>Not in Vault</p>
+}
+
+<div>
+    <form method="POST">
+        <input type="hidden" name="IsOpen" value="true" />
+        <button type="submit">Enter Vault</button>
+    </form>
+    <form method="POST">
+        <input type="hidden" name="IsOpen" value="false" />
+        <button type="submit">Exit Vault</button>
+    </form>
+</div>
+
+<form method="POST">
+    <input name="Command" />
+    <button type="submit" asp-page-handler="command">Send Command</button>
+</form>
+
+<form method="POST">
+    <button type="submit" asp-page-handler="stopserver">Stop Server</button>
+</form>
